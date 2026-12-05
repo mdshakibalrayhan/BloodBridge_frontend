@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
     logout_tab.addEventListener("click", () => {
       const token = localStorage.getItem("token");
 
-      fetch("https://bloodbridge-backend-31a2.onrender.com/account/logout/", {
+      fetch("https://bloodbridgebackend.onrender.com/account/logout/", {
         method: "GET",
         headers: {
           Authorization: `Token ${token}`,
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
   // Fetch user profile
-  fetch("https://bloodbridge-backend-31a2.onrender.com/profile/user_profile/", {
+  fetch("https://bloodbridgebackend.onrender.com/profile/user_profile/", {
     method: "GET",
     headers: {
       Authorization: `Token ${token}`,
@@ -95,7 +95,7 @@ const registrationHandler = (event) => {
   formData.append("birth_date", document.getElementById("birth_date").value);
   formData.append(
     "available_for_donation",
-    document.getElementById("available").checked ? "true" : "false"
+    document.getElementById("available").checked ? "true" : "false",
   );
 
   const image = document.getElementById("image");
@@ -109,16 +109,13 @@ const registrationHandler = (event) => {
   }
 
   const token = localStorage.getItem("token");
-  fetch(
-    "https://bloodbridge-backend-31a2.onrender.com/profile/update_profile/",
-    {
-      method: "PATCH",
-      headers: {
-        Authorization: `Token ${token}`,
-      },
-      body: formData,
-    }
-  )
+  fetch("https://bloodbridgebackend.onrender.com/profile/update_profile/", {
+    method: "PATCH",
+    headers: {
+      Authorization: `Token ${token}`,
+    },
+    body: formData,
+  })
     .then((res) => res.json())
     .then((data) => {
       console.log("Server response:", data);

@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     logout_tab.addEventListener("click", () => {
       const token = localStorage.getItem("token");
 
-      fetch("https://bloodbridge-backend-31a2.onrender.com/account/logout/", {
+      fetch("https://bloodbridgebackend.onrender.com/account/logout/", {
         method: "GET",
         headers: {
           Authorization: `Token ${token}`,
@@ -46,9 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 const loadAvailableDonors = () => {
-  fetch(
-    "https://bloodbridge-backend-31a2.onrender.com/profile/available/donors/"
-  )
+  fetch("https://bloodbridgebackend.onrender.com/profile/available/donors/")
     .then((res) => res.json())
     .then((data) => displayDonorsHome(data));
 };
@@ -76,7 +74,7 @@ const displayDonorsHome = (donors) => {
     <small>Name : ${donors[i].first_name}</small></br>
     <small>Blood group : ${donors[i].blood_group}</small></br>
     <a onclick='modalDetails(${JSON.stringify(
-      donors[i]
+      donors[i],
     )})' type="button" class="btn btn-primary mt-3" data-bs-toggle="modal"
       data-bs-target="#exampleModal">Details</a>
   </div>
@@ -100,7 +98,7 @@ const displayDonorsHome = (donors) => {
 };
 
 const loadAllEvent = () => {
-  fetch("https://bloodbridge-backend-31a2.onrender.com/event/all_events/")
+  fetch("https://bloodbridgebackend.onrender.com/event/all_events/")
     .then((res) => res.json())
     .then((data) => displayEventsHome(data));
 };
@@ -192,14 +190,14 @@ const makeDonationRequest = async (eventID) => {
   try {
     // Fetch user profile data
     const response = await fetch(
-      "https://bloodbridge-backend-31a2.onrender.com/profile/user_profile/",
+      "https://bloodbridgebackend.onrender.com/profile/user_profile/",
       {
         method: "GET",
         headers: {
           Authorization: `Token ${token}`,
           "Content-Type": "application/json",
         },
-      }
+      },
     );
 
     if (!response.ok) {
@@ -226,14 +224,14 @@ const makeDonationRequest = async (eventID) => {
 
     // Now send the donation request (Example API URL)
     const donateResponse = await fetch(
-      "https://bloodbridge-backend-31a2.onrender.com/donation/donate_blood/",
+      "https://bloodbridgebackend.onrender.com/donation/donate_blood/",
       {
         method: "POST",
         headers: {
           Authorization: `Token ${token}`,
         },
         body: formData,
-      }
+      },
     );
 
     if (!donateResponse.ok) {
@@ -243,7 +241,7 @@ const makeDonationRequest = async (eventID) => {
     } else {
       console.log("Donation successful!");
       alert(
-        "you requst was successfull, you will get a messege soon if your request is accepted"
+        "you requst was successfull, you will get a messege soon if your request is accepted",
       );
     }
   } catch (error) {

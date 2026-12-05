@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     logout_tab.addEventListener("click", () => {
       const token = localStorage.getItem("token");
 
-      fetch("https://bloodbridge-backend-31a2.onrender.com/account/logout/", {
+      fetch("https://bloodbridgebackend.onrender.com/account/logout/", {
         method: "GET",
         headers: {
           Authorization: `Token ${token}`,
@@ -46,9 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
 let AllDonors = {};
 
 const loadAvailableDonors = () => {
-  fetch(
-    "https://bloodbridge-backend-31a2.onrender.com/profile/available/donors/"
-  )
+  fetch("https://bloodbridgebackend.onrender.com/profile/available/donors/")
     .then((res) => res.json())
     .then((data) => displayDonorsHome(data));
 };
@@ -76,7 +74,7 @@ const displayDonorsHome = (donors) => {
             <small>Name: ${donor.first_name}</small><br>
             <small>Blood group: ${donor.blood_group}</small><br>
             <a onclick='modalDetails(${JSON.stringify(
-              donor
+              donor,
             )})' type="button" class="btn btn-primary mt-3" data-bs-toggle="modal"
       data-bs-target="#exampleModal">Details</a>
           </div>
@@ -119,7 +117,7 @@ const clearData = () => {
 const Filter = (blood_group) => {
   console.log(AllDonors);
   const filteredDonors = AllDonors.filter(
-    (donor) => donor.blood_group === blood_group
+    (donor) => donor.blood_group === blood_group,
   );
   console.log(filteredDonors);
 
@@ -142,7 +140,7 @@ const Filter = (blood_group) => {
               <small>Name: ${donor.first_name}</small><br>
               <small>Blood group: ${donor.blood_group}</small><br>
               <a onclick='modalDetails(${JSON.stringify(
-                donor
+                donor,
               )})' type="button" class="btn btn-primary mt-3" data-bs-toggle="modal"
         data-bs-target="#exampleModal">Details</a>
               <a href="#" class="btn btn-warning request-button mt-3" >Request to Donate</a>

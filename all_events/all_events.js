@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     logout_tab.addEventListener("click", () => {
       const token = localStorage.getItem("token");
 
-      fetch("https://bloodbridge-backend-31a2.onrender.com/account/logout/", {
+      fetch("https://bloodbridgebackend.onrender.com/account/logout/", {
         method: "GET",
         headers: {
           Authorization: `Token ${token}`,
@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 const loadAllEvent = () => {
-  fetch("https://bloodbridge-backend-31a2.onrender.com/event/all_events/")
+  fetch("https://bloodbridgebackend.onrender.com/event/all_events/")
     .then((res) => res.json())
     .then((data) => displayEventsHome(data));
 };
@@ -106,7 +106,7 @@ const modalDetails = (event) => {
 const Filter = (blood_group) => {
   console.log(AllEvents);
   const filteredEvents = AllEvents.filter(
-    (event) => event.blood_group === blood_group
+    (event) => event.blood_group === blood_group,
   );
   console.log(filteredEvents);
 
@@ -168,14 +168,14 @@ const makeDonationRequest = async (eventID) => {
   try {
     // Fetch user profile data
     const response = await fetch(
-      "https://bloodbridge-backend-31a2.onrender.com/profile/user_profile/",
+      "https://bloodbridgebackend.onrender.com/profile/user_profile/",
       {
         method: "GET",
         headers: {
           Authorization: `Token ${token}`,
           "Content-Type": "application/json",
         },
-      }
+      },
     );
 
     if (!response.ok) {
@@ -202,14 +202,14 @@ const makeDonationRequest = async (eventID) => {
 
     // Now send the donation request (Example API URL)
     const donateResponse = await fetch(
-      "https://bloodbridge-backend-31a2.onrender.com/donation/donate_blood/",
+      "https://bloodbridgebackend.onrender.com/donation/donate_blood/",
       {
         method: "POST",
         headers: {
           Authorization: `Token ${token}`,
         },
         body: formData,
-      }
+      },
     );
 
     if (!donateResponse.ok) {
@@ -219,7 +219,7 @@ const makeDonationRequest = async (eventID) => {
     } else {
       console.log("Donation successful!");
       alert(
-        "you requst was successfull, you will get a messege soon if your request is accepted"
+        "you requst was successfull, you will get a messege soon if your request is accepted",
       );
     }
   } catch (error) {

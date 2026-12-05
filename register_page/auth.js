@@ -32,7 +32,7 @@ const registrationHandler = (event) => {
   formData.append("password", document.getElementById("password").value);
   formData.append(
     "confirm_password",
-    document.getElementById("confirm_password").value
+    document.getElementById("confirm_password").value,
   );
   formData.append("phone_number", document.getElementById("phone").value);
   formData.append("address", document.getElementById("address").value);
@@ -42,7 +42,7 @@ const registrationHandler = (event) => {
   formData.append("birth_date", document.getElementById("birth_date").value);
   formData.append(
     "available_for_donation",
-    document.getElementById("available").checked
+    document.getElementById("available").checked,
   );
 
   const image = document.getElementById("image");
@@ -52,7 +52,7 @@ const registrationHandler = (event) => {
 
   console.log(formData);
 
-  fetch("https://bloodbridge-backend-31a2.onrender.com/account/register/", {
+  fetch("https://bloodbridgebackend.onrender.com/account/register/", {
     method: "POST",
     body: formData,
   })
@@ -61,6 +61,6 @@ const registrationHandler = (event) => {
     .catch((err) => console.error("Error:", err));
 
   alert(
-    "Form submitted successfully,please check your email to verify it's you!!"
+    "Form submitted successfully,please check your email to verify it's you!!",
   );
 };

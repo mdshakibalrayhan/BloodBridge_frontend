@@ -26,7 +26,7 @@ const logInHandler = (event) => {
     password: document.getElementById("password").value,
   };
   console.log(userData);
-  fetch("https://bloodbridge-backend-31a2.onrender.com/account/login/", {
+  fetch("https://bloodbridgebackend.onrender.com/account/login/", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

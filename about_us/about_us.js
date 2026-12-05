@@ -23,7 +23,7 @@ const load = () => {
     logout_tab.addEventListener("click", () => {
       const token = localStorage.getItem("token");
 
-      fetch("https://bloodbridge-backend-31a2.onrender.com/account/logout/", {
+      fetch("https://bloodbridgebackend.onrender.com/account/logout/", {
         method: "GET",
         headers: {
           Authorization: `Token ${token}`,

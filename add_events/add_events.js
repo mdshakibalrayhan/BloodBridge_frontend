@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (logout_tab) {
     logout_tab.addEventListener("click", () => {
-      fetch("https://bloodbridge-backend-31a2.onrender.com/account/logout/", {
+      fetch("https://bloodbridgebackend.onrender.com/account/logout/", {
         method: "GET",
         headers: {
           Authorization: `Token ${token}`,
@@ -64,7 +64,7 @@ const addEvent = () => {
     console.log(`${key}:`, value);
   }
 
-  fetch(`https://bloodbridge-backend-31a2.onrender.com/event/add_event/`, {
+  fetch(`https://bloodbridgebackend.onrender.com/event/add_event/`, {
     method: "POST",
     headers: {
       Authorization: `Token ${token}`,
