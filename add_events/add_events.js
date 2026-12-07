@@ -9,18 +9,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const add_event = document.getElementById("add-event");
 
   if (token) {
-    register_tab.style.display = "none";
-    login_tab.style.display = "none";
-    logout_tab.style.display = "block";
-    profile_tab.style.display = "block";
-    add_event.style.display = "block";
+    if (register_tab) register_tab.style.display = "none";
+    if (login_tab) login_tab.style.display = "none";
+    if (logout_tab) logout_tab.style.display = "block";
+    if (profile_tab) profile_tab.style.display = "block";
+    if (add_event) add_event.style.display = "block";
   } else {
-    register_tab.style.display = "block";
-    login_tab.style.display = "block";
-    logout_tab.style.display = "none";
-    profile_tab.style.display = "none";
-    add_event.style.display = "none";
+    if (register_tab) register_tab.style.display = "block";
+    if (login_tab) login_tab.style.display = "block";
+    if (logout_tab) logout_tab.style.display = "none";
+    if (profile_tab) profile_tab.style.display = "none";
+    if (add_event) add_event.style.display = "none";
+
     window.location.href = "../index.html";
+    return;
   }
 
   if (logout_tab) {
@@ -28,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
       fetch("https://bloodbridgebackend.onrender.com/account/logout/", {
         method: "GET",
         headers: {
-          Authorization: `Token ${token}`,
+          Authorization: Token ${token},
         },
       })
         .then((res) => res.json())
@@ -36,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
           console.log("Logout response:", data);
           localStorage.removeItem("token");
           alert("Logged out successfully!");
-          window.location.href = "../index.html"; // Redirect to login
+          window.location.href = "../index.html";
         })
         .catch((err) => console.error("Error logging out:", err));
     });
@@ -44,8 +46,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (form) {
     form.addEventListener("submit", (event) => {
-      event.preventDefault(); // Prevent default form submission
-      addEvent(); // Call function to handle the event
+      event.preventDefault();
+      addEvent();
     });
   }
 });
@@ -71,18 +73,18 @@ const addEvent = () => {
   for (let [key, value] of formData.entries()) {
     console.log(${key}:, value);
   }
-};
 
-  fetch(`https://bloodbridgebackend.onrender.com/event/add_event/`, {
+  // Send event data to the backend
+  fetch("https://bloodbridgebackend.onrender.com/event/add_event/", {
     method: "POST",
     headers: {
-      Authorization: `Token ${token}`,
+      Authorization: Token ${token},
     },
     body: formData,
   })
     .then((res) => {
       if (!res.ok) {
-        throw new Error(`HTTP error! Status: ${res.status}`);
+        throw new Error(HTTP error! Status: ${res.status});
       }
       return res.json();
     })
