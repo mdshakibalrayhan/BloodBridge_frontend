@@ -1,4 +1,3 @@
-// This will ensure your code runs after the DOM is ready
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("form");
   const token = localStorage.getItem("token");
@@ -61,15 +60,12 @@ const addEvent = () => {
   formData.append("location", document.getElementById("location").value);
   formData.append("blood_group", document.getElementById("blood_group").value);
 
-  // Send both date and time to the backend
-  formData.append(
-    "time",
-    document.getElementById("event-date").value
-  );
+  // Send both date and time
+  formData.append("time", document.getElementById("event-date").value);
 
   formData.append("status", document.getElementById("status").value);
 
-  // Display submitted data in the console
+  // Display submitted data
   for (let [key, value] of formData.entries()) {
     console.log(${key}:, value);
   }
