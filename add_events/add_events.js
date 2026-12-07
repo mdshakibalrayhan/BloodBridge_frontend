@@ -53,16 +53,25 @@ document.addEventListener("DOMContentLoaded", () => {
 const addEvent = () => {
   const token = localStorage.getItem("token");
   const formData = new FormData();
+
   formData.append("title", document.getElementById("title").value);
   formData.append("description", document.getElementById("description").value);
   formData.append("location", document.getElementById("location").value);
   formData.append("blood_group", document.getElementById("blood_group").value);
-  formData.append("event-date", document.getElementById("event-date").value);
+
+  // Send both date and time to the backend
+  formData.append(
+    "time",
+    document.getElementById("event-date").value
+  );
+
   formData.append("status", document.getElementById("status").value);
 
+  // Display submitted data in the console
   for (let [key, value] of formData.entries()) {
-    console.log(`${key}:`, value);
+    console.log(${key}:, value);
   }
+};
 
   fetch(`https://bloodbridgebackend.onrender.com/event/add_event/`, {
     method: "POST",
