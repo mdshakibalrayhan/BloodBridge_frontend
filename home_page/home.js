@@ -54,34 +54,38 @@ const loadAvailableDonors = () => {
 const displayDonorsHome = (donors) => {
   const donorContainer = document.getElementById("donors-container");
 
-  for (let i = 0; i < 4; i++) {
+  const defaultImage =
+    "https://mdshakibalrayhan.github.io/BloodBridge_frontend/home_page/images/demo_profile.png";
+
+  for (let i = 0; i < Math.min(4, donors.length); i++) {
     const div = document.createElement("div");
     div.classList.add("col-md-6", "col-lg-3", "mt-3");
-    const cloudName = "dfurwt0cv"; // Replace with your actual Cloudinary cloud name
 
-    let fullUrl = "";
-    if (donors[i].image) {
-      fullUrl = `https://res.cloudinary.com/${cloudName}/${donors[i].image}`;
-    } else {
-      fullUrl = "/home_page/images/demo_profile.png";
-    }
+    let fullUrl = donors[i].image || defaultImage;
 
     div.innerHTML = `
     <div class="card p-3">
-  <img src="${fullUrl}" class="card-img-top m-auto " alt="...">
-  <div class="card-body text-center">
-    <h5 class="card-title ">Donor</h5>
-    <small>Name : ${donors[i].first_name}</small></br>
-    <small>Blood group : ${donors[i].blood_group}</small></br>
-    <a onclick='modalDetails(${JSON.stringify(
-      donors[i],
-    )})' type="button" class="btn btn-primary mt-3" data-bs-toggle="modal"
-      data-bs-target="#exampleModal">Details</a>
-  </div>
-</div>
+      <img src="${fullUrl}"
+        onerror="this.onerror=null; this.src='${defaultImage}'"
+        class="card-img-top m-auto"
+        alt="Donor profile">
+
+      <div class="card-body text-center">
+        <h5 class="card-title">Donor</h5>
+        <small>Name : ${donors[i].first_name}</small></br>
+        <small>Blood group : ${donors[i].blood_group}</small></br>
+        <a onclick='modalDetails(${JSON.stringify(
+          donors[i],
+        )})' type="button" class="btn btn-primary mt-3"
+          data-bs-toggle="modal"
+          data-bs-target="#exampleModal">Details</a>
+      </div>
+    </div>
     `;
+
     donorContainer.appendChild(div);
   }
+};
   const token = localStorage.getItem("token");
   if (!token) {
     document.querySelectorAll(".request-button").forEach((button) => {
