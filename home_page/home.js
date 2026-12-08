@@ -57,36 +57,42 @@ const displayDonorsHome = (donors) => {
   const defaultImage =
     "https://mdshakibalrayhan.github.io/BloodBridge_frontend/home_page/images/demo_profile.png";
 
-  for (let i = 0; i < Math.min(4, donors.length); i++) {
+  const donorList = Array.isArray(donors)
+    ? donors
+    : donors?.results || donors?.donors || [];
+
+  for (let i = 0; i < Math.min(4, donorList.length); i++) {
     const div = document.createElement("div");
     div.classList.add("col-md-6", "col-lg-3", "mt-3");
 
-    let fullUrl = donors[i].image || defaultImage;
+    const fullUrl = donorList[i].image || defaultImage;
 
     div.innerHTML = `
-    <div class="card p-3">
-      <img src="${fullUrl}"
-        onerror="this.onerror=null; this.src='${defaultImage}'"
-        class="card-img-top m-auto"
-        alt="Donor profile">
-
-      <div class="card-body text-center">
-        <h5 class="card-title">Donor</h5>
-        <small>Name : ${donors[i].first_name}</small></br>
-        <small>Blood group : ${donors[i].blood_group}</small></br>
-        <a onclick='modalDetails(${JSON.stringify(
-          donors[i],
-        )})' type="button" class="btn btn-primary mt-3"
-          data-bs-toggle="modal"
-          data-bs-target="#exampleModal">Details</a>
+      <div class="card p-3">
+        <img
+          src="${fullUrl}"
+          onerror="this.onerror=null; this.src='${defaultImage}'"
+          class="card-img-top m-auto"
+          alt="Donor profile"
+        >
+        <div class="card-body text-center">
+          <h5 class="card-title">Donor</h5>
+          <small>Name : ${donorList[i].first_name}</small></br>
+          <small>Blood group : ${donorList[i].blood_group}</small></br>
+          <a onclick='modalDetails(${JSON.stringify(donorList[i])})'
+             type="button"
+             class="btn btn-primary mt-3"
+             data-bs-toggle="modal"
+             data-bs-target="#exampleModal">Details</a>
+        </div>
       </div>
-    </div>
     `;
 
     donorContainer.appendChild(div);
   }
-};
+
   const token = localStorage.getItem("token");
+
   if (!token) {
     document.querySelectorAll(".request-button").forEach((button) => {
       button.style.display = "none";
@@ -95,9 +101,14 @@ const displayDonorsHome = (donors) => {
 
   const See_all_button = document.createElement("div");
   See_all_button.classList.add("col-12");
+
   See_all_button.innerHTML = `
-    <a class='btn btn-outline-dark fw-bold mt-5 p-4' href="./all_donors/all_donors.html">See all available donors</a>
-    `;
+    <a class="btn btn-outline-dark fw-bold mt-5 p-4"
+       href="./all_donors/all_donors.html">
+       See all available donors
+    </a>
+  `;
+
   donorContainer.appendChild(See_all_button);
 };
 
