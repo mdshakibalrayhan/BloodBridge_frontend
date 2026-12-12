@@ -96,7 +96,13 @@ const modalDetails = (donor) => {
   const container = document.getElementById("modal-container");
   const div = document.createElement("div");
   const cloudName = "dfurwt0cv"; // Your Cloudinary cloud name
-  const fullUrl = `https://res.cloudinary.com/${cloudName}/${donor.image}`;
+  let fullUrl = "";
+  if (donor.image) {
+    fullUrl = `https://res.cloudinary.com/${cloudName}/${donor.image}`;
+  } else {
+    fullUrl =
+      "https://mdshakibalrayhan.github.io/BloodBridge_frontend/all_donors/images/demo_profile.png";
+  }
   div.innerHTML = `
   <div class= "details-img "><img src="${fullUrl}"></div>
     <h5 class="mt-5">First Name : ${donor.first_name}</h5>
