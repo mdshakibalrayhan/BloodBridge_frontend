@@ -68,8 +68,8 @@ const registrationHandler = (event) => {
 
       alert("Registration successful! Please log in.");
 
-      // Redirect to login page
-      window.location.href = "../login_page/login.html";
+      window.location.href =
+        "https://mdshakibalrayhan.github.io/BloodBridge_frontend/login_page/login.html";
     })
     .catch((err) => {
       console.error("Error:", err);
