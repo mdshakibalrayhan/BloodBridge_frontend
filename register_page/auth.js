@@ -66,13 +66,46 @@ const registrationHandler = (event) => {
         return;
       }
 
-      alert("Registration successful! Please log in.");
+      // Registration successful. Now log in automatically.
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
 
+      return fetch("https://bloodbridgebackend.onrender.com/account/login/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: username,
+          password: password,
+        }),
+      });
+    })
+    .then(async (res) => {
+      if (!res) return;
+
+      const loginData = await res.json();
+
+      if (!res.ok || !loginData.token) {
+        console.error("Automatic login failed:", loginData);
+        alert(
+          "Registration successful, but automatic login failed. Please log in manually.",
+        );
+        return;
+      }
+
+      // Save authentication information
+      localStorage.setItem("token", loginData.token);
+      localStorage.setItem("user_id", loginData.user_id);
+
+      alert("Registration successful! Welcome to BloodBridge.");
+
+      // Redirect to homepage
       window.location.href =
-        "https://mdshakibalrayhan.github.io/BloodBridge_frontend/login_page/login.html";
+        "https://mdshakibalrayhan.github.io/BloodBridge_frontend/index.html";
     })
     .catch((err) => {
       console.error("Error:", err);
-      alert("Unable to connect to the server. Please try again.");
+      alert("Something went wrong. Please try again.");
     });
 };
