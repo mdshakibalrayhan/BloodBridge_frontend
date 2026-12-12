@@ -63,7 +63,8 @@ const displayDonorsHome = (donors) => {
     if (donor.image) {
       fullUrl = `https://res.cloudinary.com/${cloudName}/${donor.image}`;
     } else {
-      fullUrl = "/all_donors/images/demo_profile.png";
+      fullUrl =
+        "https://mdshakibalrayhan.github.io/BloodBridge_frontend/all_donors/images/demo_profile.png";
     }
 
     div.innerHTML = `
