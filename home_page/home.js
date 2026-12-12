@@ -65,7 +65,8 @@ const displayDonorsHome = (donors) => {
     const div = document.createElement("div");
     div.classList.add("col-md-6", "col-lg-3", "mt-3");
 
-    const fullUrl = donorList[i].image || defaultImage;
+    const fullUrl =
+      `https://res.cloudinary.com/${cloudName}/${user.image}` || defaultImage;
 
     div.innerHTML = `
       <div class="card p-3">
