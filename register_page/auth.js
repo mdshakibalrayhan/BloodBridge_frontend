@@ -56,11 +56,24 @@ const registrationHandler = (event) => {
     method: "POST",
     body: formData,
   })
-    .then((res) => res.json())
-    .then((data) => console.log("Server response:", data))
-    .catch((err) => console.error("Error:", err));
+    .then(async (res) => {
+      const data = await res.json();
 
-  alert(
-    "Form submitted successfully,please check your email to verify it's you!!",
-  );
+      if (!res.ok) {
+        console.error("Registration failed:", data);
+
+        const errorMessages = Object.values(data).flat().join("\n");
+
+        alert(errorMessages || "Registration failed. Please try again.");
+        return;
+      }
+
+      alert("Registration successful! Please log in.");
+
+      window.location.href = "../login_page/login.html";
+    })
+    .catch((err) => {
+      console.error("Registration error:", err);
+      alert("Unable to connect to the server. Please try again.");
+    });
 };
