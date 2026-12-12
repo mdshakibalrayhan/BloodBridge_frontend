@@ -22,9 +22,8 @@ document.addEventListener("DOMContentLoaded", () => {
 const registrationHandler = (event) => {
   event.preventDefault();
 
-  console.log("hello");
-
   const formData = new FormData();
+
   formData.append("username", document.getElementById("username").value);
   formData.append("email", document.getElementById("email").value);
   formData.append("first_name", document.getElementById("first_name").value);
@@ -46,19 +45,34 @@ const registrationHandler = (event) => {
   );
 
   const image = document.getElementById("image");
+
   if (image.files.length > 0) {
     formData.append("image", image.files[0]);
   }
-
-  console.log(formData);
 
   fetch("https://bloodbridgebackend.onrender.com/account/register/", {
     method: "POST",
     body: formData,
   })
-    .then((res) => res.json())
-    .then((data) => alert("Server response:", data))
-    .catch((err) => console.error("Error:", err));
+    .then(async (res) => {
+      const data = await res.json();
 
-  alert("Form submitted successfully!!");
+      if (!res.ok) {
+        console.error("Registration failed:", data);
+
+        const errorMessages = Object.values(data).flat().join("\n");
+
+        alert(errorMessages || "Registration failed. Please try again.");
+        return;
+      }
+
+      alert("Registration successful! Please log in.");
+
+      // Redirect to login page
+      window.location.href = "../login_page/login.html";
+    })
+    .catch((err) => {
+      console.error("Error:", err);
+      alert("Unable to connect to the server. Please try again.");
+    });
 };
