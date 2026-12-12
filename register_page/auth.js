@@ -57,7 +57,7 @@ const registrationHandler = (event) => {
     body: formData,
   })
     .then((res) => res.json())
-    .then((data) => alert.log("Server response:", data))
+    .then((data) => alert("Server response:", data))
     .catch((err) => console.error("Error:", err));
 
   alert("Form submitted successfully!!");
