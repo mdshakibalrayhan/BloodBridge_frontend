@@ -53,7 +53,7 @@ const loadAvailableDonors = () => {
 
 const displayDonorsHome = (donors) => {
   const donorContainer = document.getElementById("donors-container");
-
+  const cloudName = "dfurwt0cv";
   const defaultImage =
     "https://mdshakibalrayhan.github.io/BloodBridge_frontend/home_page/images/demo_profile.png";
 
@@ -65,8 +65,9 @@ const displayDonorsHome = (donors) => {
     const div = document.createElement("div");
     div.classList.add("col-md-6", "col-lg-3", "mt-3");
 
-    const fullUrl =
-      `https://res.cloudinary.com/${cloudName}/${user.image}` || defaultImage;
+    const fullUrl = donorList[i].image
+      ? `https://res.cloudinary.com/${cloudName}/${donorList[i].image}`
+      : defaultImage;
 
     div.innerHTML = `
       <div class="card p-3">
