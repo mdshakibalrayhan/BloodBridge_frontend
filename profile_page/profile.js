@@ -101,7 +101,7 @@ const ProfileDetails = (user) => {
     fullUrl = `https://res.cloudinary.com/${cloudName}/${user.image}`;
   } else {
     fullUrl =
-      "https://github.com/mdshakibalrayhan/BloodBridge_frontend/blob/main/profile_page/images/demo_profile.png";
+      "https://mdshakibalrayhan.github.io/BloodBridge_frontend/profile_page/images/demo_profile.png";
   }
 
   container.innerHTML = `
