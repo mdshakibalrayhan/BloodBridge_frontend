@@ -137,11 +137,21 @@ const Filter = (blood_group) => {
       div.classList.add("col-md-6", "col-lg-3", "mt-3", "d-flex"); // Ensure proper flex behavior
 
       const cloudName = "dfurwt0cv"; // Your Cloudinary cloud name
-      const fullUrl = `https://res.cloudinary.com/${cloudName}/${donor.image}`;
+      let fullUrl = "";
+      if (donor.image) {
+        fullUrl = `https://res.cloudinary.com/${cloudName}/${donor.image}`;
+      } else {
+        fullUrl =
+          "https://mdshakibalrayhan.github.io/BloodBridge_frontend/all_donors/images/demo_profile.png";
+      }
 
       div.innerHTML = `
           <div class="card p-3 w-100 ">
-            <img src="${fullUrl}" class="card-img-top m-auto" alt="Donor Image">
+            <img
+              src="${fullUrl}"
+              onerror="this.onerror=null; this.src='${defaultImage}'"
+              alt="Profile Image"
+           >
             <div class="card-body text-center">
               <h5 class="card-title">Donor</h5>
               <small>Name: ${donor.first_name}</small><br>
@@ -149,8 +159,8 @@ const Filter = (blood_group) => {
               <a onclick='modalDetails(${JSON.stringify(
                 donor,
               )})' type="button" class="btn btn-primary mt-3" data-bs-toggle="modal"
-        data-bs-target="#exampleModal">Details</a>
-              <a href="#" class="btn btn-warning request-button mt-3" >Request to Donate</a>
+              data-bs-target="#exampleModal">Details</a>
+              
             </div>
           </div>
         `;
