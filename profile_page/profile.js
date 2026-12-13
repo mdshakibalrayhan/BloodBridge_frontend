@@ -96,13 +96,11 @@ document.addEventListener("DOMContentLoaded", () => {
 const ProfileDetails = (user) => {
   const container = document.getElementById("profile-texts");
   const cloudName = "dfurwt0cv"; // Cloudinary cloud name
-  let fullUrl = "";
-  if (user.image) {
-    fullUrl = `https://res.cloudinary.com/${cloudName}/${user.image}`;
-  } else {
-    fullUrl =
-      "https://mdshakibalrayhan.github.io/BloodBridge_frontend/profile_page/images/demo_profile.png";
-  }
+
+  const defaultImage =
+    "https://mdshakibalrayhan.github.io/BloodBridge_frontend/profile_page/images/demo_profile.png";
+
+  const fullUrl = user.image || defaultImage;
 
   container.innerHTML = `
     <div class="card mb-3 d-flex bg-dark">
