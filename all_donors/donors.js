@@ -137,6 +137,8 @@ const Filter = (blood_group) => {
       div.classList.add("col-md-6", "col-lg-3", "mt-3", "d-flex"); // Ensure proper flex behavior
 
       const cloudName = "dfurwt0cv"; // Your Cloudinary cloud name
+      const defaultImage =
+        "https://mdshakibalrayhan.github.io/BloodBridge_frontend/all_donors/images/demo_profile.png";
       let fullUrl = "";
       if (donor.image) {
         fullUrl = `https://res.cloudinary.com/${cloudName}/${donor.image}`;
