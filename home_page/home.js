@@ -124,7 +124,7 @@ const displayEventsHome = (events) => {
   console.log(events);
   const EventContainer = document.getElementById("event-container");
 
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < Math.min(4, events.length); i++) {
     const div = document.createElement("div");
     div.classList.add("col-md-6", "col-lg-3", "mt-3");
 
