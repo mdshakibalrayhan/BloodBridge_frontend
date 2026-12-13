@@ -106,7 +106,11 @@ const ProfileDetails = (user) => {
     <div class="card mb-3 d-flex bg-dark">
       <div class="row g-0 align-items-stretch">
         <div class="col-md-4">
-          <img src="${fullUrl}" class="img-fluid rounded-start h-100 w-100 object-fit-cover" alt="Profile Image">
+          <img
+              src="${fullUrl}"
+              onerror="this.onerror=null; this.src='${defaultImage}'"
+              alt="Profile Image"
+           >
         </div>
         <div class="col-md-8 d-flex flex-column justify-content-center">
           <div class="card-body bg-info">
