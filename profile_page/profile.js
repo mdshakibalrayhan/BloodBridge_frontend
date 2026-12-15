@@ -111,8 +111,8 @@ const ProfileDetails = (user) => {
               onerror="this.onerror=null; this.src='${defaultImage}'"
               alt="Profile Image"
               style ="
-              width:180px;
-              heigh:180px;
+              width:100%;
+              heigh:100%;
               object-fit:cover;
               border-radius:10px;
               "
