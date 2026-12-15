@@ -110,6 +110,12 @@ const ProfileDetails = (user) => {
               src="${fullUrl}"
               onerror="this.onerror=null; this.src='${defaultImage}'"
               alt="Profile Image"
+              style ="
+              width:180px;
+              heigh:180px;
+              object-fit:cover;
+              border-radius:10px;
+              "
            >
         </div>
         <div class="col-md-8 d-flex flex-column justify-content-center">
