@@ -108,14 +108,9 @@ const ProfileDetails = (user) => {
         <div class="col-md-4">
           <img
               src="${fullUrl}"
+              class="img-fluid rounded-start h-100 w-100 object-fit-cover"
               onerror="this.onerror=null; this.src='${defaultImage}'"
               alt="Profile Image"
-              style ="
-              width:100%;
-              heigh:100%;
-              object-fit:cover;
-              border-radius:10px;
-              "
            >
         </div>
         <div class="col-md-8 d-flex flex-column justify-content-center">
