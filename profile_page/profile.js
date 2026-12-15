@@ -100,7 +100,11 @@ const ProfileDetails = (user) => {
   const defaultImage =
     "https://mdshakibalrayhan.github.io/BloodBridge_frontend/profile_page/images/demo_profile.png";
 
-  const fullUrl = user.image || defaultImage;
+  const fullUrl = user.image
+  ? (user.image.startsWith("http")
+      ? user.image
+      : https:`//res.cloudinary.com/${cloudName}/${user.image.replace(/^\/+/, "")}`)
+  : defaultImage;
 
   container.innerHTML = `
     <div class="card mb-3 d-flex bg-dark">
